@@ -61,10 +61,10 @@ API for interacting with the 200x200 E-Ink display. Uses a framebuffer-based app
 
 ### badge.input
 
-API for getting button presses. The badge has 16 buttons arranged in a circle-ish.
+API for getting button presses. The badge has 16 buttons labelled SW3 to SW18. You can access buttons by name with `badge.input.Buttons`, e.g. `badge.input.get_button(badge.input.Buttons.SW9)`
 
 **Functions:**
-- `get_button(button: Button) -> bool` - Get current state of a button. Returns True if pressed, False if not pressed.
+- `get_button(button: badge.input.Button) -> bool` - Get current state of a button. Returns True if pressed, False if not pressed.
 
 *Note: Button 0 is reserved as the home button and cannot be accessed by apps.*
 
@@ -88,7 +88,7 @@ API for communicating with other badges over radio.
   - `data: bytes` - Raw packet data (max 227 bytes)
 
 **Functions:**
-- `send_packet(dest: int, data: bytes) -> None` - Send packet to destination badge. Rate limited to 1 packet per 1.5 seconds; additional packets are queued. Only one packet per app allowed in queue at a time.
+- `send_packet(dest: int, data: bytes) -> None` - Send packet to destination badge. Rate limited to 1 packet per 1.5 seconds, but ideally be even slower than this to reduce contention for bandwidth; additional packets are queued. Only one packet per app allowed in queue at a time.
 
 *Note: To receive packets, implement a on_packet function in your app class as described above. Packets are automatically filtered so you only receive packets addressed to your app on your badge.*
 
@@ -101,12 +101,25 @@ Time-related functions.
 - `get_epoch_time() -> float` - Current timestamp according to internal RTC.
 - `set_epoch_time(epoch_time: int) -> None` - Set the current time on the internal RTC using MicroPython epoch
 
-### badge.util
+### badge.utils
 
 Miscellaneous utility functions.
 
 **Functions:**
 - `get_data_dir() -> str` - Get path to app's persistent data directory (`/data/appname/`), creating it if needed. Use this to store files that should persist between app launches.
+- `set_led(value: bool)` - Turn on or off the badge's LED.
+- `set_led_pwm(value: int)` - Set the badge's LED to a variable brightness between 0 and 65535.
+
+### badge.uart
+
+Talk to another badge by plugging into it. This is intended for transferring more data than the radio can handle - say, if you wanted to share contacts, apps, or high scores.
+
+**Functions:**
+- `present() -> bool` - Check if there's another badge physically plugged into this one. If this returns `True`, you can't necessarily talk to the other badge - you have to connect first.
+- `try_connect() -> bool` - Try to connect to the other badge over UART. Returns `True` if connection was successful, `False` if not.
+- `is_connected() -> bool` - Check if there's still a good connection to the other badge.
+- `send(data: bytes)` - Send data over UART to the other badge.
+- `read(num_bytes: int) -> bytes` - Read data out of the UART receive buffer.
 
 ### badge.contacts
 
@@ -128,16 +141,6 @@ API for managing contact information. The primary key is the badge ID.
 - `remove_contact_by_badge_id(badge_id: str) -> bool` - Remove contact by badge ID (requires `contacts:write` permission)
 - `remove_contact_by_name(name: str) -> bool` - Remove contact by name (requires `contacts:write` permission)
 
-
-badge.util
-
-Miscellaneous utilities.
-badge.util.set_led(value: int): Set the value of the onboard LED.
-badge.util.set_led_pwm(value: int): Set the brightness of the onboard LED on a scale from 0 to 65535.
-badge.util.get_data_dir(): Get a path to a directory where the app can store persistent files, creating it if needed. Usually resolves to /data/appname/. Use this function to ensure you don't put data in a place that would interfere with other apps. Use e.g. to store the state of a chessboard across app opens.
-badge.util.set_low_power_mode(): Put the badge to sleep. The badge will wake up the next time there is user input or a packet for your app and your on_wake_from_lpm function will be called.
-badge.util.idle(): Runs background functions like checking if the app should terminate. Run this frequently if you have a long-running loop or similar.
-
 ## badge.BaseApp
 
 The base class that all apps must inherit from. Your app class should be named `App` and inherit from `BaseApp`.
@@ -147,18 +150,7 @@ The base class that all apps must inherit from. Your app class should be named `
 - `loop() -> None` - Called repeatedly while the app is running (main app loop)
 
 **Optional methods to implement:**
-- `before_close() -> None` - Called just before the app closes (200ms time limit). Use for saving state.
-- `on_wake_from_lpm() -> None` - Called after waking from low power mode (if implemented)
-- `on_packet(packet: Packet, in_foreground: bool) -> None` - Called when a radio packet is received. **WARNING: This runs on a different thread - treat like an interrupt handler!**
+- `on_packet(packet: Packet, in_foreground: bool) -> None` - Called when a radio packet is received. **WARNING: This runs on a different thread - treat like an interrupt handler, i.e. run quick, think about concurrency/race conditions, etc!**
 
 **Available properties:**
 - `logger: logging.Logger` - Logger instance for debugging over USB
-
-## Modules Not Yet Implemented
-
-The following modules were planned but are not currently implemented:
-
-- `badge.notifs` - Notification system (TODO)
-- `badge.uart` - UART communication between badges (not implemented)
-- `badge.leds` - LED control (not implemented)  
-- Low power mode functions in `badge.util` (not implemented)
