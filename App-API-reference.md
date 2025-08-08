@@ -21,7 +21,7 @@ This file describes to the OS how your app should be handled. It contains the fo
 * **appNumber**: int
     * A number unique to this app used mainly for communicating with other badges.
     * Example: `4324`
-    * Required, pick a random one between 10 and 65535, and put it in the canvas in Slack so others don't pick it
+    * Required, pick a random one between 10 and 65535, and put it in the [canvas in Slack](https://hackclub.slack.com/docs/T0266FRGM/F099G8ZT3TL) so others don't pick it
 
 ## main.py
 
