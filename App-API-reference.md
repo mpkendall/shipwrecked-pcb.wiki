@@ -112,6 +112,7 @@ Miscellaneous utility functions.
 
 ### badge.uart
 
+**this is in a half-implemented state. Ask @mpk about its current status if you want to use it.**
 Talk to another badge by plugging into it. This is intended for transferring more data than the radio can handle - say, if you wanted to share contacts, apps, or high scores.
 
 **Functions:**
