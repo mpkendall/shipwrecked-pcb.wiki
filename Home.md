@@ -6,13 +6,8 @@ The first thing you'll want to do is upload the latest firmware. Go to the [webf
 Then, enter your name, pronouns, and slack handle and hit "save configuration" so your badge knows who you are.
 
 ## How to Use
-The SW3 button is the home button. Pressing it will always take you to the home screen, where you can launch apps. To navigate the home screen, use SW10 and SW6 to select an app, and press SW4 to launch it. 
+The SW3 button is the home button. Pressing it will always take you to the home screen, where you can launch apps. To navigate the home screen, use SW11 and SW12 to select an app, and press SW4 to launch it. 
 
 ### Apps
-* Badge
-
-    The Badge app is like a nametag. It shows your name, pronouns, Slack handle, and badge ID on the screen.
-
-* Announcements
-
-    The Announcements app will show the last announcement that has been sent by an organizer.
+* **Badge**: The Badge app is like a nametag. It shows your name, pronouns, Slack handle, and badge ID on the screen. These are set from the web flasher.
+* **Announcements**: The Announcements app will show the last announcement that has been sent by an organizer.
