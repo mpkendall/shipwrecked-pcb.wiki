@@ -9,7 +9,7 @@ Welcome! This guide will walk you through developing and distributing a basic ap
 Here we'll create the app manifest, a file that tells the badge important information about your app.
 1. Create a file called `manifest.json`. There are 2 values that we absolutely need here: a display name and an app number.
 2. Pick a display name. This should be short and descriptive - I'll use "riv's hello".
-3. Pick an app number. This is used by the badge (and especially the radio system) to tell apps apart. [Generate a random number between 10 and 65535](https://duckduckgo.com/?q=random+number+between+10+and+65535&t=lm&ia=answer), and check [the Slack canvas](https://hackclub.slack.com/docs/T0266FRGM/F099G8ZT3TL) to make sure it's not already in use. I got 41924.
+3. Pick an app number. This is used by the badge (and especially the radio system) to tell apps apart. [Generate a random number between 10 and 65535](https://duckduckgo.com/?q=random+number+between+10+and+65535&t=lm&ia=answer), and check [the Slack canvas](https://hackclub.slack.com/docs/T0266FRGM/F099BBQ9E0K) to make sure it's not already in use. I got 41924.
 4. Put this information into the `manifest.json` file, like this:
         
 
@@ -25,7 +25,7 @@ Here we'll create the app manifest, a file that tells the badge important inform
             "appNumber": 41924
         }
 
-5. Also put this information into the Slack canvas, so others know about your app:
+5. Also put this information into [the Slack canvas](https://hackclub.slack.com/docs/T0266FRGM/F099BBQ9E0K), so others know about your app:
 <img width="821" height="161" alt="image" src="https://github.com/user-attachments/assets/b47a4627-0c81-46df-aea8-28b4c88ff822" />
 
 ## Create `main.py`
